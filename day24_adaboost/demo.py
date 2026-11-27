@@ -57,7 +57,7 @@ plt.figure(figsize=(8, 5))
 plt.plot(estimator_counts, test_accs, marker="o", color="crimson")
 plt.xlabel("Number of Stumps (n_estimators)")
 plt.ylabel("Test Accuracy")
-plt.title("Day 24: AdaBoost — Accuracy vs Number of Weak Learners")
+plt.title("Day 24: AdaBoost - Accuracy vs Number of Weak Learners")
 plt.savefig("day24_nestimators_vs_accuracy.png")
 plt.show()
 

@@ -176,7 +176,7 @@ def roc_auc_score(y_true, y_scores):
     fpr_sorted = fpr[order]
     tpr_sorted = tpr[order]
 
-    return np.trapz(tpr_sorted, fpr_sorted)
+    return np.trapezoid(tpr_sorted, fpr_sorted)
 
 
 if __name__ == "__main__":

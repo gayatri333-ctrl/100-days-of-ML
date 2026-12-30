@@ -16,10 +16,11 @@ from algorithm import (
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(HERE)
 
 
 def load_attr(folder, name):
-    path = os.path.join(HERE, "..", folder, "algorithm.py")
+    path = os.path.join(BASE_DIR, folder, "algorithm.py")
 
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         raise SystemExit(
@@ -27,7 +28,11 @@ def load_attr(folder, name):
             "Finish that day first."
         )
 
-    spec = importlib.util.spec_from_file_location(folder, path)
+    spec = importlib.util.spec_from_file_location(
+        folder + "_" + name,
+        path
+    )
+
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 
@@ -55,20 +60,22 @@ simple_stem = load_attr(
 )
 
 
-def find_sms_dataset():
-    folders = [
-        "day40_spam_classifier",
-        "day40"
-    ]
+# Day 40 dataset - updated directory name
 
-    for folder in folders:
-        path = os.path.join(HERE, "..", folder, "sms.tsv")
-        if os.path.exists(path):
-            return path
+def find_sms_dataset():
+
+    csv_path = os.path.join(
+        BASE_DIR,
+        "day40_spam_classifier_naive_bayes_tfidf",
+        "sms.tsv"
+    )
+
+    if os.path.exists(csv_path):
+        return csv_path
 
     raise SystemExit(
-        "Could not find sms.tsv in day40_spam_classifier or day40. "
-        "Check your Day 40 dataset."
+        f"Could not find SMS dataset at: {csv_path}\n"
+        "Check your Day 40 folder and sms.tsv file."
     )
 
 
@@ -103,11 +110,13 @@ CLEAN = TextPreprocessor(
 
 
 def stratified_split(seed):
+
     rng = np.random.default_rng(seed)
 
     train, test = [], []
 
     for c in (0, 1):
+
         idx = rng.permutation(np.where(y == c)[0])
         cut = int(round(0.2 * len(idx)))
 
@@ -118,6 +127,7 @@ def stratified_split(seed):
 
 
 def best_nb_alpha(Xtr, ytr):
+
     rng = np.random.default_rng(0)
 
     order = rng.permutation(len(ytr))
@@ -255,7 +265,6 @@ def table(metric, title):
 
 
 table("f1", "F1 on the spam class")
-
 table("auc", "AUC (how well spam is ranked above ham)")
 
 
@@ -407,9 +416,16 @@ plt.suptitle(
 
 plt.tight_layout()
 
-output_path = os.path.join(HERE, "day41_bow_vs_tfidf.png")
+output_path = os.path.join(
+    HERE,
+    "day41_bow_vs_tfidf.png"
+)
 
-plt.savefig(output_path, dpi=150, bbox_inches="tight")
+plt.savefig(
+    output_path,
+    dpi=150,
+    bbox_inches="tight"
+)
 
 print(f"\nPlot saved successfully: {output_path}")
 
